@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Panou Proiecte</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial, sans-serif;
+background:#050816;
+min-height:100vh;
+overflow-x:hidden;
+color:white;
+position:relative;
+}
+
+/* FUNDAL ANIMAT */
+
+body::before{
+content:'';
+position:fixed;
+width:100%;
+height:100%;
+
+background:
+radial-gradient(circle at 20% 20%, rgba(0,255,255,0.15), transparent 25%),
+radial-gradient(circle at 80% 30%, rgba(255,0,255,0.15), transparent 25%),
+radial-gradient(circle at 50% 80%, rgba(0,150,255,0.15), transparent 25%);
+
+animation:bgmove 10s infinite alternate;
+
+z-index:-1;
+}
+
+@keyframes bgmove{
+
+from{
+transform:scale(1) rotate(0deg);
+}
+
+to{
+transform:scale(1.2) rotate(5deg);
+}
+
+}
+
+/* TITLU */
+
+h1{
+text-align:center;
+padding-top:30px;
+font-size:50px;
+text-shadow:0 0 20px cyan;
+}
+
+.subtitle{
+text-align:center;
+color:#cccccc;
+margin-bottom:40px;
+}
+
+/* GRID */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+
+width:90%;
+margin:auto;
+
+padding-bottom:40px;
+}
+
+/* CARDURI */
+
+.card{
+
+height:140px;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+text-align:center;
+
+padding:15px;
+
+cursor:pointer;
+
+font-size:22px;
+font-weight:bold;
+
+border-radius:20px;
+
+background:rgba(255,255,255,0.08);
+
+border:1px solid rgba(255,255,255,0.2);
+
+backdrop-filter:blur(10px);
+
+transition:0.4s;
+
+position:relative;
+overflow:hidden;
+
+box-shadow:0 0 20px rgba(0,255,255,0.15);
+
+}
+
+/* EFECT LUMINĂ */
+
+.card::before{
+
+content:'';
+
+position:absolute;
+
+width:200%;
+height:200%;
+
+background:linear-gradient(
+45deg,
+transparent,
+rgba(255,255,255,0.15),
+transparent
+);
+
+transform:rotate(45deg);
+
+top:-100%;
+left:-100%;
+
+transition:0.8s;
+
+}
+
+.card:hover::before{
+
+top:100%;
+left:100%;
+
+}
+
+/* HOVER */
+
+.card:hover{
+
+transform:translateY(-10px) scale(1.03);
+
+box-shadow:0 0 35px cyan;
+
+border-color:cyan;
+
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+h1{
+font-size:35px;
+}
+
+.card{
+height:110px;
+font-size:18px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Panou Proiecte</h1>
+
+<p class="subtitle">
+Apasă pe un nume pentru a deschide proiectul PDF
+</p>
+
+<div class="grid">
+
+<div class="card" onclick="openProject('pana_flavius')">
+Pana Flavius
+</div>
+
+<div class="card" onclick="openProject('morcov_mara')">
+Morcov Mara
+</div>
+
+<div class="card" onclick="openProject('oprea_alexandru')">
+Oprea Alexandru
+</div>
+
+<div class="card" onclick="openProject('primaca_alexandru')">
+Primaca Alexandru
+</div>
+
+<div class="card" onclick="openProject('constantin_matei')">
+Constantin Matei
+</div>
+
+<div class="card" onclick="openProject('raducanu_ariadna')">
+Raducanu Ariadna
+</div>
+
+<div class="card" onclick="openProject('david_alexandra')">
+David Alexandra
+</div>
+
+<div class="card" onclick="openProject('calinescu_david')">
+Calinescu David
+</div>
+
+<div class="card" onclick="openProject('plesoiu_angelica')">
+Plesoiu Angelica
+</div>
+
+<div class="card" onclick="openProject('soficaru_diana')">
+Soficaru Diana
+</div>
+
+<div class="card" onclick="openProject('cristina')">
+Moise Cristina
+</div>
+
+<div class="card" onclick="openProject('alessia')">
+Alessia
+</div>
+
+<div class="card" onclick="openProject('mares_miruna')">
+Mares Miruna
+</div>
+
+<div class="card" onclick="openProject('pintoiu_cristian')">
+Pintoiu Cristian
+</div>
+
+<div class="card" onclick="openProject('dinita_denis')">
+Dinita Denis
+</div>
+
+<div class="card" onclick="openProject('ionescu_andrei')">
+Ionescu Andrei
+</div>
+
+</div>
+
+<script>
+
+function openProject(name){
+
+window.open(`proiecte/${name}.pdf`, '_blank');
+
+}
+
+</script>
+
+</body>
+
+</html>
